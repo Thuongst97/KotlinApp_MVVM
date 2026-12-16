@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ClimateDemo</string>
+    <string name="climate_title">Điều hòa</string>
+    <string name="simulated_data">Dữ liệu giả lập</string>
+
+    <string name="status_on">Đang bật</string>
+    <string name="status_off">Đang tắt</string>
+    <string name="power_turn_on">Bật</string>
+    <string name="power_turn_off">Tắt</string>
+
+    <string name="temperature_label">Nhiệt độ</string>
+    <!-- %1$d là số nguyên nhiệt độ, ví dụ 22°C -->
+    <string name="temperature_value">%1$d°C</string>
+
+    <string name="fan_label">Quạt</string>
+    <!-- %1$d là mức quạt 1–5 -->
+    <string name="fan_value">Mức %1$d</string>
+
+    <!-- Chữ trên nút cộng/trừ -->
+    <string name="increase">+</string>
+    <string name="decrease">−</string>
+    <!-- Mô tả cho TalkBack, vì dấu + và − đọc lên không rõ nghĩa -->
+    <string name="temp_up_description">Tăng nhiệt độ</string>
+    <string name="temp_down_description">Giảm nhiệt độ</string>
+    <string name="fan_up_description">Tăng mức quạt</string>
+    <string name="fan_down_description">Giảm mức quạt</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Báo đây là app cho xe, nhưng required="false" để vẫn cài được lên emulator điện thoại -->
+    <uses-feature
+        android:name="android.hardware.type.automotive"
+        android:required="false" />
+
+    <!-- Không khai báo distractionOptimized: app chỉ dùng khi xe đỗ,
+         hệ thống chặn app lúc xe chạy là hành vi mong muốn. -->
+    <application
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ClimateDemo">
+
+        <!-- Không có configChanges: khi đổi sáng/tối, Activity được tạo lại,
+             ViewModel sống sót nên trạng thái điều hòa giữ nguyên. -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
