@@ -1,64 +1,66 @@
 # agent-skill
 
-Các skill cho AI agent (Claude Code và các agent đọc được định dạng `SKILL.md`) dùng trong project này.
+Skills for AI agents (Claude Code and other agents that read the `SKILL.md` format).
 
-| Skill | Làm gì |
+| Skill | What it does |
 |---|---|
-| [`compose-ux-test-from-figma`](compose-ux-test-from-figma/SKILL.md) | Đọc thiết kế Figma và source Compose, lập bảng spec UX/UI, viết Compose UI test kiểm tra app khớp thiết kế, build và chạy test (kể cả trên AAOS nhiều user) |
+| [`compose-ux-test-from-figma`](compose-ux-test-from-figma/SKILL.md) | Reads a Figma design and the Compose source, builds a UX/UI spec table, writes Compose UI tests that check the app matches the design, and builds and runs them (including on AAOS with multiple users) |
 
-## Cấu trúc một skill
+## Layout of the skill
 
 ```
 compose-ux-test-from-figma/
-├─ SKILL.md                      # điểm vào: khi nào dùng, quy tắc, quy trình 9 bước
+├─ SKILL.md                          # entry point: when to use, rules, 9-step workflow
 ├─ references/
-│  ├─ 01-doc-figma.md            # lấy spec từ Figma MCP, đổi px → dp/sp, dung sai
-│  ├─ 02-doc-source.md           # tìm Composable, state, testTag, strings, thư viện test
-│  ├─ 03-viet-compose-test.md    # chi tiết từng loại test, API, bảng import, lỗi hay gặp
-│  └─ 04-build-va-chay.md        # build, chạy qua Gradle hoặc am instrument --user current
+│  ├─ 01-reading-figma.md            # spec from the Figma MCP server, px → dp/sp, tolerances
+│  ├─ 02-reading-source.md           # find Composables, state, testTags, strings, test libraries
+│  ├─ 03-writing-compose-tests.md    # each test type in detail, APIs, import table, common mistakes
+│  └─ 04-build-and-run.md            # build, run through Gradle or am instrument --user current
 ├─ templates/
-│  ├─ ux-spec-template.md        # mẫu bảng spec Figma → test
-│  └─ ClimateUxTest.kt           # test mẫu đã build thành công với ClimateDemo
+│  ├─ ux-spec-template.md            # Figma → test spec table template
+│  └─ ClimateUxTest.kt               # sample test that compiles against the ClimateDemo app
 └─ scripts/
-   └─ run-ux-tests.sh            # build; có serial thì cài --user current và chạy
+   └─ run-ux-tests.sh                # build; with a serial, install with --user current and run
 ```
 
-## Cài skill cho Claude Code
+The examples refer to the ClimateDemo sample app in this repository (package `com.example.climate`). The agent is told to replace those names with the ones in the target project.
 
-Claude Code đọc skill của project ở `.claude/skills/<tên>/SKILL.md`. Chọn **một** cách:
+## Installing the skill for Claude Code
 
-Liên kết (sửa ở `agent-skill/` là có hiệu lực ngay):
+Claude Code reads project skills from `.claude/skills/<name>/SKILL.md` and personal skills from `~/.claude/skills/<name>/SKILL.md`. Pick **one** option.
 
-```bash
-mkdir -p .claude/skills && ln -s ../../agent-skill/compose-ux-test-from-figma .claude/skills/compose-ux-test-from-figma
-```
-
-Hoặc chép:
-
-```bash
-mkdir -p .claude/skills && cp -r agent-skill/compose-ux-test-from-figma .claude/skills/
-```
-
-Dùng cho mọi project trên máy (skill cá nhân):
+Personal (available in every project on this machine):
 
 ```bash
 mkdir -p ~/.claude/skills && cp -r agent-skill/compose-ux-test-from-figma ~/.claude/skills/
 ```
 
-Sau đó mở phiên Claude Code mới trong project, rồi yêu cầu, ví dụ:
+Project, as a symlink (edits in `agent-skill/` take effect immediately):
 
-> Đọc Figma https://www.figma.com/design/XXXX/Climate?node-id=12-345 và viết compose test kiểm tra UX/UI màn hình điều hòa.
+```bash
+mkdir -p .claude/skills && ln -s ../../agent-skill/compose-ux-test-from-figma .claude/skills/compose-ux-test-from-figma
+```
 
-hoặc gọi thẳng `/compose-ux-test-from-figma`.
+Project, as a copy:
 
-## Yêu cầu
+```bash
+mkdir -p .claude/skills && cp -r agent-skill/compose-ux-test-from-figma .claude/skills/
+```
 
-- **Figma MCP** đã kết nối và có quyền xem file thiết kế. Không có thì skill sẽ xin ảnh chụp và bảng spec.
-- JDK 17+, Android SDK (xem `README.md` ở thư mục gốc).
-- Thiết bị hoặc emulator để **chạy** UI test. Không có thì skill chỉ build và báo rõ test chưa chạy.
+Then start a new Claude Code session and ask, for example:
 
-## Đã kiểm chứng gì
+> Read the Figma frame https://www.figma.com/design/XXXX/Climate?node-id=12-345 and write Compose tests that check the climate screen's UX/UI.
 
-- `templates/ClimateUxTest.kt` (10 test) và các đoạn API trong `references/03-viet-compose-test.md` **biên dịch thành công** với ClimateDemo: AGP 9.5.3, Kotlin 2.4.21, Compose BOM 2026.12.00 (Compose UI 1.13.1).
-- `scripts/run-ux-tests.sh` đã chạy thử ở chế độ chỉ build, và với serial không tồn tại (dừng đúng chỗ).
-- **Chưa** chạy các test trên thiết bị thật hay emulator. Các ngưỡng (luminance, vị trí điểm ảnh) cần xác nhận lần đầu chạy trên AAOS.
+or invoke `/compose-ux-test-from-figma` directly.
+
+## Requirements
+
+- The **Figma MCP server** connected, with view access to the design file. Without it, the skill asks for screenshots and a spec table instead.
+- JDK 17+ and the Android SDK.
+- A device or emulator to **run** the UI tests. Without one, the skill only builds them and says clearly that they were not run.
+
+## What has been verified
+
+- `templates/ClimateUxTest.kt` (10 tests) and the API snippets in `references/03-writing-compose-tests.md` **compile** against ClimateDemo: AGP 9.5.3, Kotlin 2.4.21, Compose BOM 2026.12.00 (Compose UI 1.13.1).
+- `scripts/run-ux-tests.sh` was run in build-only mode, and with a serial that does not exist (it stops at the right place).
+- The tests have **not** been run on a real device or emulator yet. The thresholds (luminance, pixel position) should be confirmed on the first run on AAOS.

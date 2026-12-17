@@ -48,15 +48,15 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Test UX/UI của màn hình điều hòa, đối chiếu với spec lấy từ Figma.
+ * UX/UI tests for the climate screen, checked against the spec taken from Figma.
  *
- * Mỗi hằng số trong [FigmaSpec] ghi rõ node Figma mà nó đến từ đó,
- * để khi thiết kế đổi, người sửa biết phải cập nhật dòng nào.
+ * Every constant in [FigmaSpec] names the Figma node it comes from,
+ * so when the design changes, the reader knows which line to update.
  */
 @RunWith(AndroidJUnit4::class)
 class ClimateUxTest {
 
-    /** Giá trị đọc từ Figma (frame "Climate / Landscape"). Thay bằng số thật của thiết kế. */
+    /** Values read from Figma (frame "Climate / Landscape"). Replace with the real design values. */
     private object FigmaSpec {
         val MinTouchTarget = 76.dp          // node "Button/Power": min height 76
         val StepButtonSize = 96.dp          // node "Button/Step": 96 x 96
@@ -73,7 +73,7 @@ class ClimateUxTest {
 
     private fun string(id: Int, vararg args: Any): String = context.getString(id, *args)
 
-    /** Vẽ ClimateContent với state cho sẵn; callback rỗng vì test này chỉ kiểm tra giao diện. */
+    /** Draws ClimateContent with a prepared state; callbacks are empty because these tests only check the UI. */
     private fun show(
         state: ClimateState,
         darkTheme: Boolean = false,
@@ -94,7 +94,7 @@ class ClimateUxTest {
         }
     }
 
-    // ===== 1. Nội dung chữ: khớp text trong Figma, lấy qua strings.xml =====
+    // ===== 1. Text content: matches the Figma text, read through strings.xml =====
 
     @Test
     fun content_matchesFigmaTexts_whenOn() {
@@ -111,7 +111,7 @@ class ClimateUxTest {
             .assertIsDisplayed()
     }
 
-    // ===== 2. Trạng thái: biến thể "Off" trong Figma =====
+    // ===== 2. State: the "Off" variant in Figma =====
 
     @Test
     fun state_offVariant_disablesAdjustButtons() {
@@ -127,7 +127,7 @@ class ClimateUxTest {
             .assertTextEquals(string(R.string.status_off))
     }
 
-    // ===== 3. Kích thước vùng bấm: tối thiểu theo Figma và quy định màn hình xe =====
+    // ===== 3. Touch target size: minimum from Figma and car display guidelines =====
 
     @Test
     fun size_touchTargets_meetSpec() {
@@ -147,7 +147,7 @@ class ClimateUxTest {
         }
     }
 
-    // ===== 4. Typography: cỡ chữ đúng text style trong Figma =====
+    // ===== 4. Typography: font sizes match the Figma text styles =====
 
     @Test
     fun typography_fontSizes_matchSpec() {
@@ -167,14 +167,14 @@ class ClimateUxTest {
         )
     }
 
-    // ===== 5. Giao diện tối: nền tối, chữ vẫn đọc được =====
+    // ===== 5. Dark theme: dark background, text still readable =====
 
     @Test
     fun theme_dark_backgroundIsDark() {
         show(ClimateState(isOn = true), darkTheme = true)
 
         val background = composeRule.onRoot().pixelAt(xFraction = 0.01f, yFraction = 0.99f)
-        assertTrue("Nền phải tối, luminance = ${background.luminance()}", background.luminance() < 0.2f)
+        assertTrue("Background must be dark, luminance = ${background.luminance()}", background.luminance() < 0.2f)
     }
 
     @Test
@@ -182,10 +182,10 @@ class ClimateUxTest {
         show(ClimateState(isOn = true), darkTheme = false)
 
         val background = composeRule.onRoot().pixelAt(xFraction = 0.01f, yFraction = 0.99f)
-        assertTrue("Nền phải sáng, luminance = ${background.luminance()}", background.luminance() > 0.8f)
+        assertTrue("Background must be light, luminance = ${background.luminance()}", background.luminance() > 0.8f)
     }
 
-    // ===== 6. Bố cục trên màn hình xe nhỏ nhất: không tràn, không chồng lấn =====
+    // ===== 6. Layout on the smallest car screen: nothing clipped, nothing overlapping =====
 
     @Test
     fun layout_smallestCarScreen_noOverlap() {
@@ -202,14 +202,14 @@ class ClimateUxTest {
         tags.forEach { composeRule.onNodeWithTag(it).assertIsDisplayed() }
 
         val bounds = tags.associateWith { composeRule.onNodeWithTag(it).getUnclippedBoundsInRoot() }
-        // Hàng nhiệt độ: [−] 28°C [+] không được đè lên nhau
+        // Temperature row: [−] 28°C [+] must not overlap
         assertFalse(bounds.getValue(ClimateTestTags.TEMP_DOWN).overlaps(bounds.getValue(ClimateTestTags.TEMPERATURE_VALUE)))
         assertFalse(bounds.getValue(ClimateTestTags.TEMPERATURE_VALUE).overlaps(bounds.getValue(ClimateTestTags.TEMP_UP)))
-        // Cột nhiệt độ nằm bên trái cột quạt
+        // The temperature column sits left of the fan column
         assertTrue(bounds.getValue(ClimateTestTags.TEMP_UP).right <= bounds.getValue(ClimateTestTags.FAN_DOWN).left)
     }
 
-    // ===== 7. Cỡ chữ hệ thống lớn: vẫn hiển thị đủ =====
+    // ===== 7. Large system font scale: everything still displayed =====
 
     @Test
     fun layout_largeFontScale_stillDisplayed() {
@@ -224,7 +224,7 @@ class ClimateUxTest {
         composeRule.onNodeWithTag(ClimateTestTags.FAN_UP).assertIsDisplayed()
     }
 
-    // ===== 8. Accessibility: nút "+"/"−" có mô tả cho TalkBack và bấm được =====
+    // ===== 8. Accessibility: "+"/"−" buttons have a TalkBack description and are clickable =====
 
     @Test
     fun accessibility_stepButtons_haveDescriptions() {
@@ -244,7 +244,7 @@ class ClimateUxTest {
 
     @Test
     fun darkMode_override_alsoWorksThroughSystemSetting() {
-        // ClimateTheme mặc định đọc isSystemInDarkTheme(); DarkMode override giả lập xe chuyển sang tối
+        // ClimateTheme reads isSystemInDarkTheme() by default; the DarkMode override simulates the car switching to night mode
         composeRule.setContent {
             DeviceConfigurationOverride(DeviceConfigurationOverride.DarkMode(true)) {
                 ClimateTheme {
@@ -256,16 +256,16 @@ class ClimateUxTest {
         assertTrue(background.luminance() < 0.2f)
     }
 
-    // ===== Hàm phụ =====
+    // ===== Helpers =====
 
-    /** Cỡ chữ thật sau khi Compose đã đo, lấy qua semantics action GetTextLayoutResult. */
+    /** The real font size after Compose has measured the text, read through the GetTextLayoutResult semantics action. */
     private fun SemanticsNodeInteraction.fontSize(): TextUnit {
         val results = mutableListOf<TextLayoutResult>()
         fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action?.invoke(results)
         return results.first().layoutInput.style.fontSize
     }
 
-    /** Màu một điểm ảnh, vị trí tính theo tỉ lệ để không phụ thuộc kích thước màn hình. */
+    /** Color of one pixel; the position is a fraction so it does not depend on the screen size. */
     private fun SemanticsNodeInteraction.pixelAt(xFraction: Float, yFraction: Float): Color {
         val pixels = captureToImage().toPixelMap()
         val x = ((pixels.width - 1) * xFraction).toInt()
