@@ -1,6 +1,6 @@
 ---
 name: compose-ux-test-from-figma
-description: Professional UI/UX verification of Jetpack Compose apps against a Figma design, built for in-car (Android Automotive OS) apps in premium vehicles. Inventories every Figma node and prototype connection, writes UI, UX and flow test scenarios, proves coverage against Figma with computed numbers (which items are covered and which are not, and why), then writes the Compose tests, builds and runs them, and reports verified coverage and defects. Use when the user shares a figma.com link and asks to "write UI/UX tests", "check the app matches Figma", "test all flows", "show UI/UX coverage", or wants test scenarios or a coverage report for a Compose screen.
+description: Professional UI/UX verification of Jetpack Compose apps against a Figma design, built for in-car (Android Automotive OS) apps. Inventories every Figma node and prototype connection, writes UI, UX and flow test scenarios, proves coverage against Figma with computed numbers (which items are covered and which are not, and why), then writes the Compose tests, builds and runs them, and reports verified coverage and defects. Use when the user shares a figma.com link and asks to "write UI/UX tests", "check the app matches Figma", "test all flows", "show UI/UX coverage", or wants test scenarios or a coverage report for a Compose screen.
 ---
 
 # UI/UX verification of a Compose app against Figma
@@ -33,7 +33,7 @@ Names such as `ClimateContent` and `com.example.climate` come from that example.
 
 ## Rules
 
-1. **Never guess the design.** Every expected value comes from Figma, the OEM guide, a named requirement or the user. If it is missing, the item is `unclear` and you ask.
+1. **Never guess the design.** Every expected value comes from Figma, a named project requirement or the user. If it is missing, the item is `unclear` and you ask.
 2. **Tests encode the design, not the current code.** If the app differs, the test must fail. Never change an expected value to match the app.
 3. **Numbers come from the script.** Never estimate coverage, and never call an item verified when its test has not run.
 4. **Show what is not covered** as clearly as what is. Every uncovered item has a reason and a next step.
@@ -46,7 +46,7 @@ Names such as `ClimateContent` and `com.example.climate` come from that example.
 
 Find out, and ask only for what you cannot find yourself:
 - Figma link(s) and which frames are in scope. If Figma is not reachable, see the last section of `references/01-figma-inventory.md`.
-- The app module and screen. An OEM HMI guide or requirement list, if there is one.
+- The app module and screen. The project's requirement list, if there is one.
 - Target displays (size, density), themes, languages, maximum font scale, input devices (touch, rotary, touchpad).
 - Environment: `java -version`, `ANDROID_HOME` or `local.properties`, `adb devices -l`. Report what is missing. **Install nothing yourself.**
 

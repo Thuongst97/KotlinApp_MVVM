@@ -216,7 +216,7 @@ Other actions: `performTouchInput { swipeLeft() }`, `performScrollTo()`, `perfor
 
 ### 4.4 Touch target size
 
-Figma: component width/height, plus the OEM guide. Platform minimums are in [`07-automotive-checklist.md`](07-automotive-checklist.md).
+Figma: component width/height, plus any project requirement. Platform minimums are in [`07-automotive-checklist.md`](07-automotive-checklist.md).
 
 ```kotlin
     @Test

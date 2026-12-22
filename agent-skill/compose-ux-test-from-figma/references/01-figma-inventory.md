@@ -23,7 +23,7 @@ A link without `node-id` points at the whole file. Use `get_metadata` to list th
    - Start with `mode: "overview"`, then use `mode: "detail"` for triggers, destinations and transitions.
    - The default `limit` is 100 and the maximum 1000. If the result may have been cut off, query frame by frame.
    - Save the output to `<spec-dir>/figma/interactions.json`, and put the number of connections in `figma.interaction_count`.
-4. **`get_variable_defs`**: design tokens (colors, type, spacing), for each mode such as Light/Dark or brand.
+4. **`get_variable_defs`**: design tokens (colors, type, spacing), for each mode such as Light/Dark.
 5. **`get_screenshot`** per frame. Look at it. Layer names lie; the picture does not.
 6. **`get_comments`** with `resolved: false`: open designer questions often change the requirement.
 7. **`get_motion_context`** for layers marked `hasMotion="true"`: durations and easing.
@@ -39,7 +39,7 @@ Record the file URL, the version or last-modified date, and the day you read it.
 | **UX** | Can people **use** it in every situation? | Disabled and error states, touch targets, spacing, contrast, TalkBack, rotary focus, font scale, smallest display, limits, state kept after a day/night switch |
 | **FLOW** | Does an action **lead** to the right place? | Every prototype connection, back, cancel, timeout, vehicle events |
 
-An arrow from a button to a frame in Figma is a FLOW item. Most UX items are **not drawn** in Figma: get them from annotations, comments, the OEM HMI guide and [`07-automotive-checklist.md`](07-automotive-checklist.md), and record that source. When a state is missing from the design (for example "no signal from the vehicle"), add the item as `unclear` with the question for the designer.
+An arrow from a button to a frame in Figma is a FLOW item. Most UX items are **not drawn** in Figma: get them from annotations, comments, project requirements and [`07-automotive-checklist.md`](07-automotive-checklist.md), and record that source. When a state is missing from the design (for example "no signal from the vehicle"), add the item as `unclear` with the question for the designer.
 
 Splitting rules:
 - One item = one thing that can be right or wrong by itself. "Button is 96x96dp and says OK" is two items.

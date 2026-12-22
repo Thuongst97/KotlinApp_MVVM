@@ -1,8 +1,8 @@
 # 07. Checklist for in-car apps
 
-For apps in the head unit, passenger or rear display, especially in premium cars with their own HMI guide. Use it in Phases 1 and 3 to find UX items that Figma does not draw.
+For apps in the head unit, passenger or rear display. Use it in Phases 1 and 3 to find UX items that Figma does not draw.
 
-**Order of authority:** OEM HMI guide and requirements → Figma → platform guidelines below. If the OEM value differs, use the OEM value and record its source. Do not assume facts about a brand's displays, input devices or themes: ask, or read them from the device.
+**Order of authority:** project requirements → Figma → platform guidelines below. If a project requirement differs from a guideline, use the requirement and record its source. Do not assume facts about the target's displays, input devices or themes: ask, or read them from the device.
 
 ## 1. Platform guideline values
 
@@ -27,7 +27,7 @@ Each car app quality ID applies only to the app categories listed next to it on 
 | **Displays** | Which sizes, shapes and densities? Ultra-wide? Passenger or rear display with the same app? | `auto` with `ForcedSize` per size |
 | **System bars, cutouts** | Bars on the side? Curved edges or cutouts? | `manual` on the target; layout logic can be `auto` |
 | **Day / night** | Does every screen exist in both? Does a switch mid-use keep the state? | `auto` |
-| **Brand themes** | Several brands or trims from one code base? | `auto`: run the UI tests once per theme |
+| **Themes** | Several themes from one code base? | `auto`: run the UI tests once per theme |
 | **Glance and reach** | Is the main value readable at a glance? Are the targets big and far enough apart? | sizes `auto`, judgement `manual` |
 | **Rotary / touchpad / hard keys** | Can everything be reached without touch? Is the focus visible? Does back work? | focusable `auto`; order and highlight `manual` |
 | **Languages** | Longest translation? Right-to-left markets? Units (°C/°F, km/mi)? | `auto` with `Locales`, `LayoutDirection` |

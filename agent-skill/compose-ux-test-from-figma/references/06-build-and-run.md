@@ -220,4 +220,4 @@ qualifiers=w1280dp-h720dp-land-mdpi
 
 Put the tests in `app/src/test/java/...`, or in a source folder shared by both kinds of test. The tests in `examples/climate-demo/tests` were run this way.
 
-What it does **not** prove: the OEM's system bars and display cutouts, real fonts and rendering, response time, rotary hardware, driving restrictions, multi-user behavior. State the environment with `--env`, and run on the target before release.
+What it does **not** prove: the target's system bars and display cutouts, real fonts and rendering, response time, rotary hardware, driving restrictions, multi-user behavior. State the environment with `--env`, and run on the target before release.
