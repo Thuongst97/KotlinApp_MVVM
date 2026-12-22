@@ -38,7 +38,7 @@ compose-ux-test-from-figma/
 └─ examples/climate-demo/              # worked example: spec, tests, generated report
 ```
 
-The example uses the ClimateDemo app in this repository, whose interface is in Vietnamese, so the expected texts in the example are Vietnamese too.
+The example uses the ClimateDemo app in this repository, whose own interface is not in English. The example therefore includes English strings (`debug-res/`) that replace the app's strings in debug builds.
 
 ## Installing the skill for Claude Code
 

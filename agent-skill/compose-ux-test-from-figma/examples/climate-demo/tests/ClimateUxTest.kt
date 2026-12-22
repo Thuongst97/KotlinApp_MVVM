@@ -64,10 +64,10 @@ class ClimateUxTest {
     fun symbolButtons_areDescribedForTalkBack() {
         show(ClimateState(isOn = true))
         mapOf(
-            ClimateTestTags.TEMP_UP to "Tăng nhiệt độ",
-            ClimateTestTags.TEMP_DOWN to "Giảm nhiệt độ",
-            ClimateTestTags.FAN_UP to "Tăng mức quạt",
-            ClimateTestTags.FAN_DOWN to "Giảm mức quạt",
+            ClimateTestTags.TEMP_UP to "Increase temperature",
+            ClimateTestTags.TEMP_DOWN to "Decrease temperature",
+            ClimateTestTags.FAN_UP to "Increase fan level",
+            ClimateTestTags.FAN_DOWN to "Decrease fan level",
         ).forEach { (tag, description) ->
             composeRule.onNodeWithTag(tag).assertHasClickAction().assertContentDescriptionEquals(description)
         }

@@ -1,12 +1,12 @@
 <frame id="2:1" name="Climate / Off" x="0" y="0" width="1280" height="720">
   <frame id="2:17" name="Header" x="32" y="32" width="1216" height="76">
-    <text id="2:2" name="Điều hòa" x="0" y="0" width="140" height="38" />
-    <text id="2:3" name="Dữ liệu giả lập" x="0" y="42" width="160" height="28" />
-    <text id="2:4" name="Đang tắt" x="932" y="24" width="100" height="28" />
+    <text id="2:2" name="Climate" x="0" y="0" width="140" height="38" />
+    <text id="2:3" name="Simulated data" x="0" y="42" width="160" height="28" />
+    <text id="2:4" name="Off" x="932" y="24" width="100" height="28" />
     <instance id="2:5" name="Button/Power" x="1056" y="0" width="160" height="76" />
   </frame>
   <frame id="2:11" name="Temperature" x="32" y="132" width="811" height="556">
-    <text id="2:7" name="Nhiệt độ" x="358" y="194" width="95" height="28" />
+    <text id="2:7" name="Temperature" x="358" y="194" width="95" height="28" />
     <frame id="2:6" name="Temperature row" x="148" y="222" width="516" height="140">
       <instance id="2:8" name="Button/Step minus" x="0" y="22" width="96" height="96" />
       <text id="2:9" name="22°C" x="128" y="0" width="260" height="140" />
@@ -14,8 +14,8 @@
     </frame>
   </frame>
   <frame id="2:12" name="Fan" x="843" y="132" width="405" height="556">
-    <text id="2:13" name="Quạt" x="176" y="171" width="53" height="28" />
-    <text id="2:14" name="Mức 1" x="134" y="215" width="137" height="56" />
+    <text id="2:13" name="Fan" x="176" y="171" width="53" height="28" />
+    <text id="2:14" name="Level 1" x="134" y="215" width="137" height="56" />
     <instance id="2:15" name="Button/Step minus" x="95" y="289" width="96" height="96" />
     <instance id="2:16" name="Button/Step plus" x="215" y="289" width="96" height="96" />
   </frame>

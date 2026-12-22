@@ -44,12 +44,12 @@ class ClimateUiTest {
     fun onVariant_showsFigmaTexts() {
         show(ClimateState(isOn = true, temperatureC = 22, fanLevel = 1))
 
-        listOf("Điều hòa", "Dữ liệu giả lập", "Nhiệt độ", "Quạt")
+        listOf("Climate", "Simulated data", "Temperature", "Fan")
             .forEach { composeRule.onNodeWithText(it).assertIsDisplayed() }
-        composeRule.onNodeWithTag(ClimateTestTags.STATUS_TEXT).assertTextEquals("Đang bật")
-        composeRule.onNodeWithTag(ClimateTestTags.POWER_BUTTON).assertTextEquals("Tắt")
+        composeRule.onNodeWithTag(ClimateTestTags.STATUS_TEXT).assertTextEquals("On")
+        composeRule.onNodeWithTag(ClimateTestTags.POWER_BUTTON).assertTextEquals("Turn off")
         composeRule.onNodeWithTag(ClimateTestTags.TEMPERATURE_VALUE).assertTextEquals("22°C")
-        composeRule.onNodeWithTag(ClimateTestTags.FAN_VALUE).assertTextEquals("Mức 1")
+        composeRule.onNodeWithTag(ClimateTestTags.FAN_VALUE).assertTextEquals("Level 1")
     }
 
     @Test
@@ -57,8 +57,8 @@ class ClimateUiTest {
     fun offVariant_showsFigmaTexts() {
         show(ClimateState(isOn = false))
 
-        composeRule.onNodeWithTag(ClimateTestTags.STATUS_TEXT).assertTextEquals("Đang tắt")
-        composeRule.onNodeWithTag(ClimateTestTags.POWER_BUTTON).assertTextEquals("Bật")
+        composeRule.onNodeWithTag(ClimateTestTags.STATUS_TEXT).assertTextEquals("Off")
+        composeRule.onNodeWithTag(ClimateTestTags.POWER_BUTTON).assertTextEquals("Turn on")
     }
 
     @Test
@@ -87,7 +87,7 @@ class ClimateUiTest {
         // The title has no testTag, so it is found by its text
         assertEquals(
             FigmaSpec.TitleFontSize,
-            composeRule.onNodeWithText("Điều hòa").textLayout().layoutInput.style.fontSize,
+            composeRule.onNodeWithText("Climate").textLayout().layoutInput.style.fontSize,
         )
     }
 

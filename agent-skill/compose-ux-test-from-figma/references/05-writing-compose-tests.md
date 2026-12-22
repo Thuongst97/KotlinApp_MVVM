@@ -142,7 +142,7 @@ adb -s <serial> logcat -s UX
 Figma: a text layer. To check the **wording**, type the Figma text in the test:
 
 ```kotlin
-        composeRule.onNodeWithTag(ClimateTestTags.STATUS_TEXT).assertTextEquals("Đang bật")
+        composeRule.onNodeWithTag(ClimateTestTags.STATUS_TEXT).assertTextEquals("On")
 ```
 
 If the expected value came from `strings.xml`, the test would only prove that the app shows its own string. For an app with several languages, force the language of the Figma frame with `DeviceConfigurationOverride.Locales(LocaleList("en"))`.

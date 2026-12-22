@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English texts for the example. Copied to app/src/debug/res/, they replace the app's own strings in debug builds. -->
+<resources>
+    <string name="climate_title">Climate</string>
+    <string name="simulated_data">Simulated data</string>
+    <string name="status_on">On</string>
+    <string name="status_off">Off</string>
+    <string name="power_turn_on">Turn on</string>
+    <string name="power_turn_off">Turn off</string>
+    <string name="temperature_label">Temperature</string>
+    <string name="fan_label">Fan</string>
+    <string name="fan_value">Level %1$d</string>
+    <string name="temp_up_description">Increase temperature</string>
+    <string name="temp_down_description">Decrease temperature</string>
+    <string name="fan_up_description">Increase fan level</string>
+    <string name="fan_down_description">Decrease fan level</string>
+</resources>

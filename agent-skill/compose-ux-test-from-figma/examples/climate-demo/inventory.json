@@ -85,7 +85,7 @@
       "type": "UI",
       "priority": "P1",
       "title": "Static texts",
-      "expected": "\"Điều hòa\", \"Dữ liệu giả lập\", \"Nhiệt độ\", \"Quạt\"",
+      "expected": "\"Climate\", \"Simulated data\", \"Temperature\", \"Fan\"",
       "source": "figma",
       "figma_nodes": [
         "1:2",
@@ -104,7 +104,7 @@
       "type": "UI",
       "priority": "P0",
       "title": "Status and power button wording",
-      "expected": "On: \"Đang bật\" / \"Tắt\"; Off: \"Đang tắt\" / \"Bật\"",
+      "expected": "On: \"On\" / \"Turn off\"; Off: \"Off\" / \"Turn on\"",
       "source": "figma",
       "figma_nodes": [
         "1:4",
@@ -131,7 +131,7 @@
       "type": "UI",
       "priority": "P1",
       "title": "Fan level format",
-      "expected": "\"Mức 1\"",
+      "expected": "\"Level 1\"",
       "source": "figma",
       "figma_nodes": [
         "1:14",

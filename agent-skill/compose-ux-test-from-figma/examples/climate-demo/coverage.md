@@ -54,10 +54,10 @@ None.
 
 | ID | Type | Pri | Item | Expected (design) | Evidence |
 |---|---|---|---|---|---|
-| UI-001 | UI | P1 | Static texts | "Điều hòa", "Dữ liệu giả lập", "Nhiệt độ", "Quạt" | `ClimateUiTest.onVariant_showsFigmaTexts` |
-| UI-002 | UI | P0 | Status and power button wording | On: "Đang bật" / "Tắt"; Off: "Đang tắt" / "Bật" | `ClimateUiTest.offVariant_showsFigmaTexts`, `ClimateUiTest.onVariant_showsFigmaTexts` |
+| UI-001 | UI | P1 | Static texts | "Climate", "Simulated data", "Temperature", "Fan" | `ClimateUiTest.onVariant_showsFigmaTexts` |
+| UI-002 | UI | P0 | Status and power button wording | On: "On" / "Turn off"; Off: "Off" / "Turn on" | `ClimateUiTest.offVariant_showsFigmaTexts`, `ClimateUiTest.onVariant_showsFigmaTexts` |
 | UI-003 | UI | P0 | Temperature format | "22°C" | `ClimateUiTest.onVariant_showsFigmaTexts` |
-| UI-004 | UI | P1 | Fan level format | "Mức 1" | `ClimateUiTest.onVariant_showsFigmaTexts` |
+| UI-004 | UI | P1 | Fan level format | "Level 1" | `ClimateUiTest.onVariant_showsFigmaTexts` |
 | UI-005 | UI | P0 | Power button height | at least 76dp | `ClimateUiTest.buttons_haveFigmaSize` |
 | UI-006 | UI | P0 | Step button size | 96 x 96dp | `ClimateUiTest.buttons_haveFigmaSize` |
 | UI-007 | UI | P0 | Temperature font size | 120sp | `ClimateUiTest.texts_haveFigmaFontSize` |

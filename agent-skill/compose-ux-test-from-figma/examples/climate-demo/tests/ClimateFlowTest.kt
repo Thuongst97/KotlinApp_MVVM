@@ -24,8 +24,8 @@ class ClimateFlowTest {
     // Small "robot": tests read like the scenario, and a changed tag is fixed in one place
     private fun tap(tag: String, times: Int = 1) = repeat(times) { composeRule.onNodeWithTag(tag).performClick() }
     private fun assertText(tag: String, text: String) { composeRule.onNodeWithTag(tag).assertTextEquals(text) }
-    private fun assertOff() = assertText(ClimateTestTags.STATUS_TEXT, "Đang tắt")
-    private fun assertOn() = assertText(ClimateTestTags.STATUS_TEXT, "Đang bật")
+    private fun assertOff() = assertText(ClimateTestTags.STATUS_TEXT, "Off")
+    private fun assertOn() = assertText(ClimateTestTags.STATUS_TEXT, "On")
 
     @Test
     @Covers("FLOW-001", "FLOW-002")
@@ -52,9 +52,9 @@ class ClimateFlowTest {
     fun fan_stepsUpAndDown() {
         tap(ClimateTestTags.POWER_BUTTON)
         tap(ClimateTestTags.FAN_UP, times = 2)
-        assertText(ClimateTestTags.FAN_VALUE, "Mức 3")
+        assertText(ClimateTestTags.FAN_VALUE, "Level 3")
         tap(ClimateTestTags.FAN_DOWN)
-        assertText(ClimateTestTags.FAN_VALUE, "Mức 2")
+        assertText(ClimateTestTags.FAN_VALUE, "Level 2")
     }
 
     @Test
@@ -74,9 +74,9 @@ class ClimateFlowTest {
         tap(ClimateTestTags.TEMP_DOWN, times = 20)
         assertText(ClimateTestTags.TEMPERATURE_VALUE, "16°C")
         tap(ClimateTestTags.FAN_UP, times = 10)
-        assertText(ClimateTestTags.FAN_VALUE, "Mức 5")
+        assertText(ClimateTestTags.FAN_VALUE, "Level 5")
         tap(ClimateTestTags.FAN_DOWN, times = 10)
-        assertText(ClimateTestTags.FAN_VALUE, "Mức 1")
+        assertText(ClimateTestTags.FAN_VALUE, "Level 1")
     }
 
     @Test
@@ -91,6 +91,6 @@ class ClimateFlowTest {
 
         assertOn()
         assertText(ClimateTestTags.TEMPERATURE_VALUE, "23°C")
-        assertText(ClimateTestTags.FAN_VALUE, "Mức 2")
+        assertText(ClimateTestTags.FAN_VALUE, "Level 2")
     }
 }
