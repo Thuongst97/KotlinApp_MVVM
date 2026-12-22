@@ -1,0 +1,124 @@
+{
+  "feature": "ClimateDemo climate screen",
+  "spec_valid": true,
+  "summary": {
+    "UI": {
+      "total": 15,
+      "automatable": 14,
+      "planned": 14,
+      "written": 14,
+      "executed": 14,
+      "verified_auto": 14,
+      "verified_manual": 0,
+      "failing": 0
+    },
+    "UX": {
+      "total": 12,
+      "automatable": 9,
+      "planned": 9,
+      "written": 9,
+      "executed": 9,
+      "verified_auto": 9,
+      "verified_manual": 0,
+      "failing": 0
+    },
+    "FLOW": {
+      "total": 7,
+      "automatable": 7,
+      "planned": 7,
+      "written": 7,
+      "executed": 7,
+      "verified_auto": 7,
+      "verified_manual": 0,
+      "failing": 0
+    },
+    "ALL": {
+      "total": 34,
+      "automatable": 30,
+      "planned": 30,
+      "written": 30,
+      "executed": 30,
+      "verified_auto": 30,
+      "verified_manual": 0,
+      "failing": 0
+    }
+  },
+  "by_priority": {
+    "P0": {
+      "total": 16,
+      "automatable": 15,
+      "planned": 15,
+      "written": 15,
+      "executed": 15,
+      "verified_auto": 15,
+      "verified_manual": 0,
+      "failing": 0
+    },
+    "P1": {
+      "total": 14,
+      "automatable": 12,
+      "planned": 12,
+      "written": 12,
+      "executed": 12,
+      "verified_auto": 12,
+      "verified_manual": 0,
+      "failing": 0
+    },
+    "P2": {
+      "total": 4,
+      "automatable": 3,
+      "planned": 3,
+      "written": 3,
+      "executed": 3,
+      "verified_auto": 3,
+      "verified_manual": 0,
+      "failing": 0
+    }
+  },
+  "flow": {
+    "start": [
+      "off"
+    ],
+    "unreachable": [],
+    "dead_ends": [],
+    "max_depth": 1
+  },
+  "status": {
+    "UI-001": "VERIFIED",
+    "UI-002": "VERIFIED",
+    "UI-003": "VERIFIED",
+    "UI-004": "VERIFIED",
+    "UI-005": "VERIFIED",
+    "UI-006": "VERIFIED",
+    "UI-007": "VERIFIED",
+    "UI-008": "VERIFIED",
+    "UI-009": "VERIFIED",
+    "UI-010": "VERIFIED",
+    "UI-011": "VERIFIED",
+    "UI-012": "VERIFIED",
+    "UI-013": "VERIFIED",
+    "UI-014": "VERIFIED",
+    "UI-015": "NEEDS SCREENSHOT",
+    "UX-001": "VERIFIED",
+    "UX-002": "VERIFIED",
+    "UX-003": "VERIFIED",
+    "UX-004": "VERIFIED",
+    "UX-005": "VERIFIED",
+    "UX-006": "VERIFIED",
+    "UX-007": "VERIFIED",
+    "UX-008": "VERIFIED",
+    "UX-009": "VERIFIED",
+    "UX-010": "NEEDS MANUAL CHECK",
+    "UX-011": "NEEDS MANUAL CHECK",
+    "UX-012": "UNCLEAR",
+    "FLOW-001": "VERIFIED",
+    "FLOW-002": "VERIFIED",
+    "FLOW-003": "VERIFIED",
+    "FLOW-004": "VERIFIED",
+    "FLOW-005": "VERIFIED",
+    "FLOW-006": "VERIFIED",
+    "FLOW-007": "VERIFIED"
+  },
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,15 @@
+{
+  "scenarios": [
+    {
+      "id": "SC-001",
+      "level": "FLOW",
+      "title": "<journey>",
+      "given": "<start state>",
+      "when": "<user or vehicle action>",
+      "then": "<visible result>",
+      "covers": [
+        "FLOW-001"
+      ]
+    }
+  ]
+}

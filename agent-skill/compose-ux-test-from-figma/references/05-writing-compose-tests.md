@@ -1,6 +1,21 @@
-# 03. Writing Compose tests that check UX/UI
+# 05. Writing the Compose tests
 
-A detailed guide, in the order you should write things. Most code below is copied verbatim from [`../templates/ClimateUxTest.kt`](../templates/ClimateUxTest.kt). The remaining snippets (unmerged tree, `printToLog`, `closeTo`, gap measurement, `mutableStateOf`, `mainClock`, the other overrides) were compiled separately. All of it **compiles** with Compose BOM 2026.12.00 (Compose UI 1.13.1).
+Complete, working tests are in [`../examples/climate-demo/tests/`](../examples/climate-demo/tests/): `ClimateUiTest.kt`, `ClimateUxTest.kt`, `ClimateFlowTest.kt`, and the helpers in `UxTestSupport.kt`. Copy their structure, not their numbers. This file explains each technique. The snippets compile with Compose BOM 2026.12.00 (Compose UI 1.13.1).
+
+## 0. Link every test to the inventory
+
+Copy [`../templates/Covers.kt`](../templates/Covers.kt) into the test package and change its `package` line. Then:
+
+```kotlin
+    @Test
+    @Covers("UX-008")
+    fun neighbouringButtons_areFarEnoughApart() {
+```
+
+- List only IDs the test **really asserts**. Showing a screen does not cover it.
+- Write the IDs as plain strings. The script reads the source text, so constants are not resolved.
+- Prefer few IDs per test. A test stops at its first failure, so all of its items become `FAILING`.
+- Tests that are `@Ignore`d, commented out or contain no assertion do not count.
 
 ---
 
@@ -9,7 +24,7 @@ A detailed guide, in the order you should write things. Most code below is copie
 - Alongside the UI tree, Compose builds a **semantics tree**: each node carries information such as text, testTag, enabled state, description, click action, and size.
 - A test **finds a node** in the semantics tree (finder), **checks** its properties (assertion), and **acts** on it (action).
 - Before every assertion/action, the test rule **waits for the UI to be idle** (recomposition and layout done). No `Thread.sleep` needed.
-- Tests run on a **device/emulator** (the `androidTest` source set) as instrumentation tests.
+- Tests normally run on a **device/emulator** (the `androidTest` source set) as instrumentation tests. They can also run on the JVM with Robolectric: see [`06-build-and-run.md`](06-build-and-run.md).
 
 ```
 finder                     →  assertion / action
@@ -124,7 +139,15 @@ adb -s <serial> logcat -s UX
 
 ### 4.1 Text content
 
-Figma: a text layer. Test: the right text is displayed, read from `strings.xml`.
+Figma: a text layer. To check the **wording**, type the Figma text in the test:
+
+```kotlin
+        composeRule.onNodeWithTag(ClimateTestTags.STATUS_TEXT).assertTextEquals("Đang bật")
+```
+
+If the expected value came from `strings.xml`, the test would only prove that the app shows its own string. For an app with several languages, force the language of the Figma frame with `DeviceConfigurationOverride.Locales(LocaleList("en"))`.
+
+In tests that are about **something else** (state, flow), reading `strings.xml` is fine and survives wording changes:
 
 ```kotlin
     @Test
@@ -144,7 +167,6 @@ Figma: a text layer. Test: the right text is displayed, read from `strings.xml`.
 ```
 
 - `assertTextEquals` compares the **whole** text. `assertTextContains("22")` checks only part of it.
-- If Figma shows exact wording, add an assert that compares `string(R.string.status_off)` with the Figma text itself, e.g. `assertEquals("<Figma text>", string(R.string.status_off))`. That also catches `strings.xml` drifting from the design.
 
 ### 4.2 State (On/Off, Enabled/Disabled variants)
 
@@ -188,15 +210,13 @@ composeRule.waitForIdle()
 assertEquals(listOf("temp1"), events)
 ```
 
-(Full example in ClimateDemo: `app/src/androidTest/java/com/example/climate/ClimateContentTest.kt`.)
-
 Tapping a disabled button must **not** fire the callback. That deserves a test too.
 
 Other actions: `performTouchInput { swipeLeft() }`, `performScrollTo()`, `performTextInput("...")`, `performSemanticsAction(SemanticsActions.OnLongClick)`.
 
 ### 4.4 Touch target size
 
-Figma: component width/height, plus guidelines (AAOS: touch targets ≥ 76dp).
+Figma: component width/height, plus the OEM guide. Platform minimums are in [`07-automotive-checklist.md`](07-automotive-checklist.md).
 
 ```kotlin
     @Test
@@ -240,7 +260,12 @@ Font size is not exposed as a semantics property. Read it through the `GetTextLa
 - The node must be **the Text itself** (tag on the `Text`), or found in the unmerged tree.
 - You can also read `style.fontWeight`, `style.color`, `style.lineHeight`, and `results.first().lineCount`. For example, check text does not wrap: `lineCount == 1`.
 - `fontSize` comes back in **sp** (before font scale is applied), so compare it directly with the Figma `24.sp`.
-- To check text is **not clipped**: `results.first().hasVisualOverflow` must be `false`.
+- To check text is **not cut off**, use `isCutOff()` from `UxTestSupport.kt`. Do **not** use `hasVisualOverflow`: read through semantics it was `true` for text that is fully visible but narrower than its parent.
+  ```kotlin
+  fun TextLayoutResult.isCutOff(): Boolean =
+      lineCount > 1 || didOverflowHeight || isLineEllipsized(0) ||
+          multiParagraph.intrinsics.maxIntrinsicWidth > size.width + 1
+  ```
 
 ### 4.6 Colors and light/dark theme
 
@@ -274,7 +299,7 @@ Rules:
       abs(red - other.red) < tol && abs(green - other.green) < tol && abs(blue - other.blue) < tol
   ```
 - Exercise the "system switched to dark" path with `DeviceConfigurationOverride.DarkMode(true)`. It is closer to reality than passing `darkTheme = true`, because it goes through `isSystemInDarkTheme()`.
-- Text/background contrast: take the text color from `layoutInput.style.color` (section 4.5) and the background color from a pixel, then compute the WCAG contrast ratio `(L1 + 0.05) / (L2 + 0.05)` with `Color.luminance()`. Normal text needs ≥ 4.5, large text ≥ 3.
+- Text/background contrast: take both colors from pixels (`textColor()` in `UxTestSupport.kt`), because `layoutInput.style.color` is `Unspecified` when the text inherits its color. Then compute the WCAG contrast ratio `(L1 + 0.05) / (L2 + 0.05)` with `Color.luminance()`. Normal text needs ≥ 4.5, large text ≥ 3.
 - `captureToImage()` needs API 26+ and the **screen turned on**.
 
 ### 4.7 Layout and multiple screen sizes
@@ -321,7 +346,7 @@ Figma: auto-layout, order, frames per size. Test: **relations** between bounds, 
         composeRule.onNodeWithTag(ClimateTestTags.TEMPERATURE_VALUE).assertIsDisplayed()
 ```
 
-Add `hasVisualOverflow == false` (section 4.5) to catch clipped text.
+Add `isCutOff()` (section 4.5): `assertIsDisplayed()` alone passes even when the text is cut in half.
 
 ### 4.9 Accessibility
 
@@ -351,7 +376,23 @@ Add `hasVisualOverflow == false` (section 4.5) to catch clipped text.
 - You can write a `SemanticsMatcher` for any condition and check it with `.assert(matcher)`.
 - The library already has `hasContentDescription(text)`. The sample above only shows how to write your own matcher.
 
-### 4.10 End-to-end flow and Activity recreation
+### 4.10 Rotary and keyboard focus
+
+Buttons take focus only outside touch mode, so switch the input mode first (inside `setContent`, read `LocalInputModeManager.current`):
+
+```kotlin
+        composeRule.runOnIdle { inputMode.requestInputMode(InputMode.Keyboard) }
+
+        (STEP_BUTTONS + ClimateTestTags.POWER_BUTTON).forEach { tag ->
+            composeRule.onNodeWithTag(tag).requestFocus().assertIsFocused()
+        }
+```
+
+This proves each button **can** take focus. It does not prove the traversal order or that the highlight is visible: keep those as `manual` items, checked with a real rotary controller or the emulator panel.
+
+### 4.11 Flow and Activity recreation
+
+One test per journey, with every edge it walks in `@Covers`. Assert after **each** step, not only at the end. Hide the finders behind small functions (`tap`, `assertOn`) so the test reads like its scenario.
 
 Use this when Figma describes a flow ("tap On → tap + → shows 23°C"), or when state must survive a light/dark switch:
 
@@ -366,7 +407,9 @@ composeRule.onNodeWithTag(ClimateTestTags.TEMPERATURE_VALUE)
     .assertTextEquals(composeRule.activity.getString(R.string.temperature_value, 23))
 ```
 
-(Full example: `app/src/androidTest/java/com/example/climate/ClimateScreenTest.kt`.)
+- With several screens, assert something unique to the destination, **and** that the previous screen is gone.
+- System back: `composeRule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }`.
+- Flows that depend on the vehicle (signal lost, value changed from the rear seat) need a fake data source. Drive the fake from the test; never depend on a real vehicle signal in an automated test.
 
 ---
 
@@ -438,12 +481,12 @@ composeRule.onNodeWithTag(TAG).assertIsDisplayed()
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `Failed: expected exactly '1' node but found '2'` | Two nodes share the text/tag (two "+" buttons) | Find by a unique tag, not by text |
-| `... but could not find any node` when the tag is inside a Button | The child's tag was merged into the Button | `useUnmergedTree = true` |
+| `Expected at most 1 node but found 2 nodes that satisfy ...` | Two nodes share the text/tag (two "+" buttons) | Find by a unique tag, not by text |
+| Node not found (or "is not displayed") when the tag is inside a Button | The child's tag was merged into the Button | `useUnmergedTree = true` |
 | Font size comes back as `TextUnit.Unspecified` | Reading the wrong node (Button instead of Text), or the text takes its size from the theme without setting `fontSize` | Tag the Text. Compare against `MaterialTheme.typography` if Figma uses a theme text style |
 | Flaky color tests | Comparing `==` with a hex value, or sampling a pixel on text/borders | Use thresholds, sample the background area |
 | `captureToImage` fails or returns a black image | Screen off/locked, or API < 26 | Turn on and unlock the screen |
 | Test passes even though the app is wrong | The test imports the app's constants, or uses a loose tolerance | Take numbers from `FigmaSpec` |
 | Fails only in the car, not on a phone emulator | Different insets, density, screen size | `ForcedSize` to the Figma size. Check `wm density` (read only) |
-| `IllegalStateException: setContent called twice` | Two `setContent` calls in one test | Use `mutableStateOf` (6.3) or split the test |
+| `IllegalStateException: ... has already set content` | Two `setContent` calls in one test | Use `mutableStateOf` (6.3) or split the test |
 | Value read right after `performClick` is stale | The v2 rule queues coroutines | `composeRule.waitForIdle()` before reading with plain code |

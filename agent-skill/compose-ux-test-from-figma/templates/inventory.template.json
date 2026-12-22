@@ -1,0 +1,71 @@
+{
+  "feature": "<feature>",
+  "figma": {
+    "url": "<frame link>",
+    "version": "<file version or last modified>",
+    "read_on": "<YYYY-MM-DD>",
+    "interaction_count": null,
+    "unit_conversion": "<1 px = 1 dp | dp = px / (dpi / 160), dpi = ...>"
+  },
+  "screens": [
+    {
+      "id": "home",
+      "title": "<frame name>",
+      "figma_node": "<1:1>",
+      "start": true
+    }
+  ],
+  "edges": [
+    {
+      "id": "E01",
+      "item": "FLOW-001",
+      "from": "home",
+      "to": "home",
+      "trigger": "<tap 1:5>",
+      "origin": "figma"
+    }
+  ],
+  "items": [
+    {
+      "id": "UI-001",
+      "type": "UI",
+      "priority": "P0",
+      "title": "<what is checked>",
+      "expected": "<value from Figma>",
+      "source": "figma",
+      "figma_nodes": [
+        "<1:2>"
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "UX-001",
+      "type": "UX",
+      "priority": "P1",
+      "title": "<behaviour>",
+      "expected": "<expected>",
+      "source": "<requirement ID or guideline>",
+      "figma_nodes": [],
+      "method": "manual",
+      "reason": "<why a Compose test cannot check it, and what is needed>"
+    },
+    {
+      "id": "FLOW-001",
+      "type": "FLOW",
+      "priority": "P0",
+      "title": "<transition>",
+      "expected": "<from -> to>",
+      "source": "figma prototype",
+      "figma_nodes": [
+        "<1:5>"
+      ],
+      "method": "auto"
+    }
+  ],
+  "excluded_nodes": [
+    {
+      "id": "<1:9>",
+      "reason": "<decorative / redline / covered through its parent 1:2>"
+    }
+  ]
+}

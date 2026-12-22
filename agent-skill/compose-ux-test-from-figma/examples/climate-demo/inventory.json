@@ -1,0 +1,516 @@
+{
+  "feature": "ClimateDemo climate screen",
+  "synthetic": "ClimateDemo has no Figma file. The node IDs, frames and interactions here were written by hand to demonstrate the format; the tests are real and run against the app.",
+  "figma": {
+    "url": "none (synthetic)",
+    "version": "none",
+    "read_on": "2026-12-22",
+    "interaction_count": 6,
+    "unit_conversion": "1 px = 1 dp"
+  },
+  "screens": [
+    {
+      "id": "off",
+      "title": "Climate / Off",
+      "figma_node": "2:1",
+      "start": true
+    },
+    {
+      "id": "on",
+      "title": "Climate / On",
+      "figma_node": "1:1"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E01",
+      "item": "FLOW-001",
+      "from": "off",
+      "to": "on",
+      "trigger": "tap 2:5",
+      "origin": "figma"
+    },
+    {
+      "id": "E02",
+      "item": "FLOW-002",
+      "from": "on",
+      "to": "off",
+      "trigger": "tap 1:5",
+      "origin": "figma"
+    },
+    {
+      "id": "E03",
+      "item": "FLOW-003",
+      "from": "on",
+      "to": "on",
+      "trigger": "tap 1:10",
+      "origin": "figma"
+    },
+    {
+      "id": "E04",
+      "item": "FLOW-004",
+      "from": "on",
+      "to": "on",
+      "trigger": "tap 1:8",
+      "origin": "figma"
+    },
+    {
+      "id": "E05",
+      "item": "FLOW-005",
+      "from": "on",
+      "to": "on",
+      "trigger": "tap 1:16",
+      "origin": "figma"
+    },
+    {
+      "id": "E06",
+      "item": "FLOW-006",
+      "from": "on",
+      "to": "on",
+      "trigger": "tap 1:15",
+      "origin": "figma"
+    },
+    {
+      "id": "E07",
+      "item": "FLOW-007",
+      "from": "off",
+      "to": "off",
+      "trigger": "tap 2:10",
+      "origin": "derived"
+    }
+  ],
+  "items": [
+    {
+      "id": "UI-001",
+      "type": "UI",
+      "priority": "P1",
+      "title": "Static texts",
+      "expected": "\"Điều hòa\", \"Dữ liệu giả lập\", \"Nhiệt độ\", \"Quạt\"",
+      "source": "figma",
+      "figma_nodes": [
+        "1:2",
+        "1:3",
+        "1:7",
+        "1:13",
+        "2:2",
+        "2:3",
+        "2:7",
+        "2:13"
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "UI-002",
+      "type": "UI",
+      "priority": "P0",
+      "title": "Status and power button wording",
+      "expected": "On: \"Đang bật\" / \"Tắt\"; Off: \"Đang tắt\" / \"Bật\"",
+      "source": "figma",
+      "figma_nodes": [
+        "1:4",
+        "1:5",
+        "2:4",
+        "2:5"
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "UI-003",
+      "type": "UI",
+      "priority": "P0",
+      "title": "Temperature format",
+      "expected": "\"22°C\"",
+      "source": "figma",
+      "figma_nodes": [
+        "1:9"
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "UI-004",
+      "type": "UI",
+      "priority": "P1",
+      "title": "Fan level format",
+      "expected": "\"Mức 1\"",
+      "source": "figma",
+      "figma_nodes": [
+        "1:14",
+        "2:14"
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "UI-005",
+      "type": "UI",
+      "priority": "P0",
+      "title": "Power button height",
+      "expected": "at least 76dp",
+      "source": "figma",
+      "figma_nodes": [
+        "1:5",
+        "2:5"
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "UI-006",
+      "type": "UI",
+      "priority": "P0",
+      "title": "Step button size",
+      "expected": "96 x 96dp",
+      "source": "figma",
+      "figma_nodes": [
+        "1:8",
+        "1:10",
+        "1:15",
+        "1:16"
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "UI-007",
+      "type": "UI",
+      "priority": "P0",
+      "title": "Temperature font size",
+      "expected": "120sp",
+      "source": "figma",
+      "figma_nodes": [
+        "1:9"
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "UI-008",
+      "type": "UI",
+      "priority": "P2",
+      "title": "Title font size",
+      "expected": "32sp",
+      "source": "figma",
+      "figma_nodes": [
+        "1:2"
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "UI-009",
+      "type": "UI",
+      "priority": "P1",
+      "title": "Body font size",
+      "expected": "24sp",
+      "source": "figma",
+      "figma_nodes": [
+        "1:3",
+        "1:4"
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "UI-010",
+      "type": "UI",
+      "priority": "P2",
+      "title": "Gap around the temperature",
+      "expected": "32dp, tolerance 1dp",
+      "source": "figma",
+      "figma_nodes": [
+        "1:6"
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "UI-011",
+      "type": "UI",
+      "priority": "P1",
+      "title": "Column order",
+      "expected": "temperature left of fan",
+      "source": "figma",
+      "figma_nodes": [
+        "1:11",
+        "1:12",
+        "2:11",
+        "2:12"
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "UI-012",
+      "type": "UI",
+      "priority": "P1",
+      "title": "Light background",
+      "expected": "light surface, luminance > 0.8",
+      "source": "figma variable: background (Light)",
+      "figma_nodes": [
+        "1:1"
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "UI-013",
+      "type": "UI",
+      "priority": "P0",
+      "title": "Dark background",
+      "expected": "dark surface, luminance < 0.05",
+      "source": "figma variable: background (Dark)",
+      "figma_nodes": [
+        "1:1"
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "UI-014",
+      "type": "UI",
+      "priority": "P2",
+      "title": "Dimmed temperature when off",
+      "expected": "38% opacity",
+      "source": "figma",
+      "figma_nodes": [
+        "2:9"
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "UI-015",
+      "type": "UI",
+      "priority": "P2",
+      "title": "Overall look: shapes, glyphs, header alignment",
+      "expected": "matches the frame screenshot",
+      "source": "figma",
+      "figma_nodes": [
+        "1:17",
+        "2:17"
+      ],
+      "method": "screenshot",
+      "reason": "Pixel-level look needs an approved reference image; the project has no screenshot testing library"
+    },
+    {
+      "id": "UX-001",
+      "type": "UX",
+      "priority": "P0",
+      "title": "Climate controls are unavailable when off",
+      "expected": "step buttons disabled, power stays enabled",
+      "source": "figma",
+      "figma_nodes": [
+        "2:1",
+        "2:5",
+        "2:6",
+        "2:8",
+        "2:10",
+        "2:15",
+        "2:16"
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "UX-002",
+      "type": "UX",
+      "priority": "P1",
+      "title": "Symbol-only buttons are announced",
+      "expected": "each has its own TalkBack description",
+      "source": "figma annotation",
+      "figma_nodes": [
+        "1:8",
+        "1:10",
+        "1:15",
+        "1:16"
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "UX-003",
+      "type": "UX",
+      "priority": "P0",
+      "title": "Smallest supported display",
+      "expected": "1024 x 600dp: all visible, no overlap, no cut-off text",
+      "source": "requirement REQ-SCREEN-MIN",
+      "figma_nodes": [],
+      "method": "auto"
+    },
+    {
+      "id": "UX-004",
+      "type": "UX",
+      "priority": "P1",
+      "title": "Largest supported font scale",
+      "expected": "1.3: all visible, no overlap, no cut-off text",
+      "source": "requirement REQ-FONT-MAX",
+      "figma_nodes": [],
+      "method": "auto"
+    },
+    {
+      "id": "UX-005",
+      "type": "UX",
+      "priority": "P0",
+      "title": "Text contrast, light and dark",
+      "expected": "at least 4.5:1",
+      "source": "WCAG 2.x AA",
+      "figma_nodes": [],
+      "method": "auto"
+    },
+    {
+      "id": "UX-006",
+      "type": "UX",
+      "priority": "P0",
+      "title": "Values stop at their limits",
+      "expected": "16..28°C, fan 1..5",
+      "source": "requirement REQ-RANGE",
+      "figma_nodes": [],
+      "method": "auto"
+    },
+    {
+      "id": "UX-007",
+      "type": "UX",
+      "priority": "P0",
+      "title": "State survives Activity recreation",
+      "expected": "day/night switch keeps power, temperature and fan",
+      "source": "requirement REQ-STATE",
+      "figma_nodes": [],
+      "method": "auto"
+    },
+    {
+      "id": "UX-008",
+      "type": "UX",
+      "priority": "P1",
+      "title": "Space between neighbouring targets",
+      "expected": "at least 24dp",
+      "source": "Android car app quality UX-2",
+      "figma_nodes": [
+        "1:15",
+        "1:16"
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "UX-009",
+      "type": "UX",
+      "priority": "P1",
+      "title": "Every enabled button can take rotary/keyboard focus",
+      "expected": "focusable outside touch mode",
+      "source": "requirement REQ-ROTARY",
+      "figma_nodes": [],
+      "method": "auto"
+    },
+    {
+      "id": "UX-010",
+      "type": "UX",
+      "priority": "P1",
+      "title": "Rotary traversal order and visible focus highlight",
+      "expected": "order follows the layout; highlight clearly visible",
+      "source": "requirement REQ-ROTARY",
+      "figma_nodes": [],
+      "method": "manual",
+      "reason": "Needs a rotary controller or the emulator's Car rotary panel, and a human to judge the highlight"
+    },
+    {
+      "id": "UX-011",
+      "type": "UX",
+      "priority": "P0",
+      "title": "Behaviour while driving",
+      "expected": "the system blocks the app when the car moves",
+      "source": "requirement REQ-PARKED",
+      "figma_nodes": [],
+      "method": "manual",
+      "reason": "Needs a car or emulator with simulated speed and gear"
+    },
+    {
+      "id": "UX-012",
+      "type": "UX",
+      "priority": "P1",
+      "title": "Climate signal unavailable or delayed",
+      "expected": "not designed",
+      "source": "gap found in review",
+      "figma_nodes": [],
+      "method": "unclear",
+      "reason": "Figma has no frame for it. Question for the designer: what is shown when the vehicle does not answer?"
+    },
+    {
+      "id": "FLOW-001",
+      "type": "FLOW",
+      "priority": "P0",
+      "title": "Turn on",
+      "expected": "Off -> On",
+      "source": "figma prototype",
+      "figma_nodes": [
+        "2:5"
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "FLOW-002",
+      "type": "FLOW",
+      "priority": "P0",
+      "title": "Turn off",
+      "expected": "On -> Off",
+      "source": "figma prototype",
+      "figma_nodes": [
+        "1:5"
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "FLOW-003",
+      "type": "FLOW",
+      "priority": "P0",
+      "title": "Temperature up",
+      "expected": "+1°C",
+      "source": "figma prototype",
+      "figma_nodes": [
+        "1:10"
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "FLOW-004",
+      "type": "FLOW",
+      "priority": "P0",
+      "title": "Temperature down",
+      "expected": "-1°C",
+      "source": "figma prototype",
+      "figma_nodes": [
+        "1:8"
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "FLOW-005",
+      "type": "FLOW",
+      "priority": "P1",
+      "title": "Fan up",
+      "expected": "+1 level",
+      "source": "figma prototype",
+      "figma_nodes": [
+        "1:16"
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "FLOW-006",
+      "type": "FLOW",
+      "priority": "P1",
+      "title": "Fan down",
+      "expected": "-1 level",
+      "source": "figma prototype",
+      "figma_nodes": [
+        "1:15"
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "FLOW-007",
+      "type": "FLOW",
+      "priority": "P1",
+      "title": "Touching + while off",
+      "expected": "nothing changes",
+      "source": "derived from the Off variant",
+      "figma_nodes": [],
+      "method": "auto"
+    }
+  ],
+  "excluded_nodes": [
+    {
+      "id": "1:18",
+      "reason": "Designer redline, not part of the UI"
+    },
+    {
+      "id": "2:18",
+      "reason": "Designer redline, not part of the UI"
+    }
+  ]
+}
