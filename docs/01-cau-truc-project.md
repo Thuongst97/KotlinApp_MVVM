@@ -245,6 +245,7 @@ Chứa `sdk.dir=...`, tức đường dẫn SDK trên máy của bạn. File nà
 | `data/FakeClimateRepository.kt` | Bản giả lập, giữ trạng thái trong RAM | Model |
 | `ui/climate/ClimateViewModel.kt` | Giữ trạng thái màn hình, kiểm tra giới hạn | ViewModel |
 | `ui/climate/ClimateScreen.kt` | `ClimateScreen`, `ClimateContent`, theme, Preview | View |
+| `service/*.kt`, `ui/services/*.kt` | Ba service mẫu và màn hình Service Lab, xem [`09-services.md`](09-services.md) | Ngoài MVVM |
 
 Thư mục `java/` chứa cả file `.kt`. Đây là quy ước cũ, Kotlin và Java dùng chung thư mục này.
 

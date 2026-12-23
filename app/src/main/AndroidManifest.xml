@@ -6,6 +6,11 @@
         android:name="android.hardware.type.automotive"
         android:required="false" />
 
+    <!-- For PreCoolingService: run in the foreground, with a type (Android 14+), and show its notification -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <!-- Không khai báo distractionOptimized: app chỉ dùng khi xe đỗ,
          hệ thống chặn app lúc xe chạy là hành vi mong muốn. -->
     <application
@@ -24,5 +29,36 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Service Lab: a second launcher icon. Its own taskAffinity keeps it apart from the
+             climate screen, so each icon always opens its own screen. -->
+        <activity
+            android:name=".ui.services.ServiceDemoActivity"
+            android:exported="true"
+            android:label="@string/service_demo_title"
+            android:taskAffinity="com.example.climate.services">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- exported="false": other apps cannot start or bind these services -->
+        <service
+            android:name=".service.SelfCheckService"
+            android:exported="false" />
+
+        <service
+            android:name=".service.PreCoolingService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Simulated cabin pre-cooling that the user starts and can stop" />
+        </service>
+
+        <service
+            android:name=".service.CabinSensorService"
+            android:exported="false" />
     </application>
 </manifest>

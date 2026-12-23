@@ -2,7 +2,7 @@
 
 App Android mẫu viết bằng Kotlin để học **MVVM** và **Jetpack Compose**, chạy trên **Android Automotive OS (AAOS) Android 14**.
 
-App có một màn hình điều hòa. **Toàn bộ dữ liệu là giả lập, app không điều khiển xe thật.** Màn hình luôn hiện dòng "Dữ liệu giả lập" để không ai nhầm.
+App có một màn hình điều hòa, và một màn hình "Service Lab" (icon riêng) để học ba loại service. **Toàn bộ dữ liệu là giả lập, app không điều khiển xe thật.** Màn hình luôn hiện dòng "Dữ liệu giả lập" để không ai nhầm.
 
 | Chức năng | Chi tiết |
 |---|---|
@@ -111,6 +111,7 @@ adb -s <serial> shell am start --user current -n com.example.climate/.MainActivi
 6. [`docs/06-test.md`](docs/06-test.md): unit test và UI test
 7. [`docs/07-cai-len-aaos.md`](docs/07-cai-len-aaos.md): cài lên xe, User 0 / User 10, log, gỡ app
 8. [`docs/08-mo-rong.md`](docs/08-mo-rong.md): hướng đi tiếp và bài tập
+9. [`docs/09-services.md`](docs/09-services.md) (tiếng Anh): background, foreground và bound service, có sơ đồ
 
 ## Cấu trúc
 
@@ -122,13 +123,27 @@ app/src/
 │  │  ├─ ClimateState.kt
 │  │  ├─ ClimateRepository.kt
 │  │  └─ FakeClimateRepository.kt
-│  └─ ui/climate/
-│     ├─ ClimateViewModel.kt
-│     └─ ClimateScreen.kt
-├─ test/java/com/example/climate/ui/climate/ClimateViewModelTest.kt
+│  ├─ service/                  # 3 service mẫu, xem docs/09-services.md
+│  │  ├─ SelfCheckService.kt     # background
+│  │  ├─ PreCoolingService.kt    # foreground
+│  │  ├─ CabinSensorService.kt   # bound
+│  │  ├─ CabinSensorConnection.kt
+│  │  ├─ SimulatedCabin.kt
+│  │  └─ ServiceLog.kt
+│  └─ ui/
+│     ├─ climate/
+│     │  ├─ ClimateViewModel.kt
+│     │  └─ ClimateScreen.kt
+│     └─ services/
+│        ├─ ServiceDemoActivity.kt
+│        └─ ServiceDemoScreen.kt
+├─ test/java/com/example/climate/
+│  ├─ ui/climate/ClimateViewModelTest.kt
+│  └─ service/SimulatedCabinTest.kt
 └─ androidTest/java/com/example/climate/
    ├─ ClimateScreenTest.kt
-   └─ ClimateContentTest.kt
+   ├─ ClimateContentTest.kt
+   └─ ServicesTest.kt
 docs/
 README.md
 ```

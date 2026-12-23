@@ -25,4 +25,25 @@
     <string name="temp_down_description">Giảm nhiệt độ</string>
     <string name="fan_up_description">Tăng mức quạt</string>
     <string name="fan_down_description">Giảm mức quạt</string>
+
+    <!-- Service Lab screen (docs/09-services.md) -->
+    <string name="service_demo_title">Service Lab</string>
+    <string name="service_demo_simulated">Simulated data</string>
+    <string name="background_title">1. Background</string>
+    <string name="background_text">Self-check, about 3 s</string>
+    <string name="background_start">Start self-check</string>
+    <string name="background_stop">Stop self-check</string>
+    <string name="foreground_title">2. Foreground</string>
+    <string name="foreground_text">Pre-cool the cabin to 22°C</string>
+    <string name="precooling_start">Start pre-cooling</string>
+    <string name="precooling_stop">Stop pre-cooling</string>
+    <string name="bound_title">3. Bound</string>
+    <string name="bound_not_connected">Cabin: not connected</string>
+    <string name="bound_temperature">Cabin: %1$d°C</string>
+    <string name="bound_bind">Bind</string>
+    <string name="bound_unbind">Unbind</string>
+    <string name="bound_reset">Reset cabin to 35°C</string>
+    <string name="precooling_channel">Pre-cooling</string>
+    <string name="precooling_notification_title">Pre-cooling the cabin (simulated)</string>
+    <string name="precooling_notification_text">Now %1$d°C, target %2$d°C</string>
 </resources>
